@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Diagnostics;
 using Recepten.Aspire.Web;
 using Recepten.Aspire.Web.Components;
 
@@ -21,8 +22,12 @@ builder.Services.AddHttpClient("apiService",client =>
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+{    
+    app.UseExceptionHandler(new ExceptionHandlerOptions
+    {
+        ExceptionHandlingPath = "/Error",
+        CreateScopeForErrors = true
+    });
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
