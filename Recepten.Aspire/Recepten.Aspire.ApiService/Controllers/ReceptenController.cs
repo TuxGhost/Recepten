@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Recepten.Aspire.ApiService.Data;
-using Recepten.Aspire.ApiService.Entities;
+using Recepten.Common;
+using Recepten.Common.Entities;
 using System.Collections.Immutable;
-using System.Reflection.Metadata.Ecma335;
+
 
 namespace Recepten.Aspire.ApiService.Controllers;
 
@@ -12,8 +11,8 @@ namespace Recepten.Aspire.ApiService.Controllers;
 [ApiController]
 public class ReceptenController : ControllerBase
 {
-    private readonly BomDbContext _db;
-    public ReceptenController(BomDbContext db)
+    private readonly ReceptDbContext _db;
+    public ReceptenController(ReceptDbContext db)
     {
         _db = db;
     }

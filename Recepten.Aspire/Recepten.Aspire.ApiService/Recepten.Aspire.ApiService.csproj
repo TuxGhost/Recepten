@@ -7,6 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Recepten.Common\Recepten.Common.csproj" />
+    <ProjectReference Include="..\..\Recepten.Data.SqLite\Recepten.Data.SqLite.csproj" />
     <ProjectReference Include="..\Recepten.Aspire.ServiceDefaults\Recepten.Aspire.ServiceDefaults.csproj" />
   </ItemGroup>
 

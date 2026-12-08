@@ -1,16 +1,38 @@
 using Microsoft.EntityFrameworkCore;
-using Recepten.Aspire.ApiService.Data;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Recepten.Common;
+using Recepten.Common.Data;
 using System.Runtime.Versioning;
 
 [SupportedOSPlatform("windows")]
 static void ConfigureServices(WebApplicationBuilder builder)
 {
-#pragma warning disable CA1416
-    builder.Services.AddDbContext<BomDbContext>(options =>
+    string? connectionString = builder.Configuration.GetValue<string>("ConnectionStrings:Default") ?? throw new InvalidOperationException("Connection string 'Default' not found.");
+    if (connectionString.Contains("Provider=Microsoft.ACE.OLEDB.12.0"))
     {
-        options.UseJet(builder.Configuration.GetConnectionString("Default"));
-    });
+#pragma warning disable CA1416
+        builder.Services.AddDbContext<ReceptDbContext>(options =>
+        {
+            options.UseJet(connectionString);
+        });
 #pragma warning restore CA416    
+    }
+    else if (!connectionString.Contains("Provider=Microsoft.Jet.OLEDB.4.0"))
+    {
+        builder.Services.AddDbContext<AppDbContext>(options =>
+        {
+            options.UseSqlite(connectionString, o => {
+                o.MigrationsAssembly("Recepten.Data.SqLite");
+            });
+        });
+        builder.Services.AddDbContext<ReceptDbContext>(options =>
+        {
+            options.UseSqlite(connectionString,o => { 
+                o.MigrationsAssembly("Recepten.Data.SqLite");
+            } );
+        });
+
+    }
 }
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,7 +84,28 @@ app.MapGet("/weatherforecast", () =>
 app.MapControllers();
 app.MapDefaultEndpoints();
 
-app.Run();
+try
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        string? connectionString = builder.Configuration.GetValue<string>("ConnectionStrings:Default") ?? throw new InvalidOperationException("Connection string 'Default' not found.");
+        if (connectionString != null)
+        {
+            if (connectionString.Contains("Data Source=") && !connectionString.Contains("Provider=Microsoft.Jet.OLEDB.4.0"))
+            {
+                var adbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                adbContext.Database.Migrate();
+                var rdbContext = scope.ServiceProvider.GetRequiredService<ReceptDbContext>();
+                rdbContext.Database.Migrate();
+            }
+        }
+    }
+}catch(Exception ex)
+{
+    Console.WriteLine($"Error during database migration: {ex.Message}");
+}
+ app.Run();
+
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {

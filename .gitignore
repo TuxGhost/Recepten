@@ -365,3 +365,4 @@ FodyWeavers.xsd
 /Recepten.Aspire/Recepten.Aspire.ApiService/appsettings.Development.json
 /Recepten.Aspire/Recepten.Aspire.AppHost/appsettings.Development.json
 /Recepten.Aspire/Recepten.Aspire.Web/wwwroot/lib
+/data

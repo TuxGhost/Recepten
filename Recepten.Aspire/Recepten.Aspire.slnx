@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="../Recepten.Common/Recepten.Common.csproj" />
+  <Project Path="../Recepten.Data.SqLite/Recepten.Data.SqLite.csproj" Id="bfdb754b-1c7c-4d47-8cd0-9bbff52d9a48" />
   <Project Path="Recepten.Aspire.ApiService/Recepten.Aspire.ApiService.csproj" />
   <Project Path="Recepten.Aspire.AppHost/Recepten.Aspire.AppHost.csproj" />
   <Project Path="Recepten.Aspire.ServiceDefaults/Recepten.Aspire.ServiceDefaults.csproj" />
