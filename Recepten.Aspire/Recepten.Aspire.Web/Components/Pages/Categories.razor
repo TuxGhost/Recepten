@@ -1,6 +1,7 @@
 ﻿@page "/categories"
 @inject IHttpClientFactory ClientFactory;
 @inject ILogger<Categories> logger;
+@attribute [Authorize]
 
 <h3>Categories</h3>
 <table class="table table-bordered table-striped">

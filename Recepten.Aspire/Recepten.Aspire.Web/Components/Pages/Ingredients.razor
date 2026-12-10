@@ -1,5 +1,8 @@
 ﻿@page "/ingredients"
 @inject IHttpClientFactory clientFactory;
+@inject TokenStore tokenStore;
+@attribute [Authorize]
+
 @if(ingredients != null)
 {
     
@@ -27,9 +30,10 @@
 @code {
     private HttpClient client = null!;
     private List<IngredientModel> ingredients { get; set; } = null!;
-
+    
     protected override async Task OnInitializedAsync()
     {
+        tokenStore.Accesstoken="HelloWorld";
         client = clientFactory.CreateClient("apiService");
         try
         {
